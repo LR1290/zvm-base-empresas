@@ -1,0 +1,34 @@
+name: Atualizar base de empresas
+# Todo dia vê se a Receita Federal publicou um mês novo. Sem mês novo, termina em segundos.
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      testar:
+        description: 'Só testar: prepara e confere, sem publicar'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: read
+  actions: write
+concurrency:
+  group: atualizar
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      # O GitHub desliga tarefas agendadas de repositórios parados há 60 dias; isto mantém esta ligada.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/atualizar.yml/enable"
+      - id: base
+        run: python3 -u atualizar.py ${{ inputs.testar && '--testar' || '' }}
+      - if: steps.base.outputs.publicado == 'sim'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add HISTORICO.md && git commit -m "Base de ${{ steps.base.outputs.mes }}" && git push
