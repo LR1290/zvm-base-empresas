@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "0.30.0.44",
+   "version": "0.30.0.44",
+   "date": "2026-12-24",
+   "kind": "new",
+   "title": "Sidebar nova e API oficial com tela própria",
+   "lines": [
+    "A API oficial da Meta ganhou uma entrada no menu, e o Início mostra por onde as mensagens saem.",
+    "A faixa sobre a lista de conversas acompanha as cores do WhatsApp, com ícone e nome em cada atalho.",
+    "Sidebar com ícones menores e animações, busca em Envios e exportação dos contatos do WhatsApp.",
+    "Cabem até 300 Funis, 300 Fluxos, 300 Disparos e 1.000 itens de texto, e muitas ações ao mesmo tempo ficaram mais rápidas.",
+    "Corrigido: abrir um disparo salvo, botões de confirmar que sumiam e o envio que começava pela Sidebar sem perguntar.",
+    "Estas novidades passam a aparecer aqui em Notificações."
+   ]
+  }
+ ]
+}
