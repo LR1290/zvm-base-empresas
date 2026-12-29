@@ -2,8 +2,8 @@
  "v": 1,
  "items": [
   {
-   "id": "0.30.0.45",
-   "version": "0.30.0.45",
+   "id": "0.30.0.47",
+   "version": "0.30.0.47",
    "date": "2026-12-29",
    "kind": "fix",
    "title": "Sua voz do VoiceStudio volta a funcionar",
@@ -11,7 +11,8 @@
     "Corrigido: o VoiceStudio mostrava as vozes, mas recusava criar o áudio pedido pela ZVM.",
     "Não é mais preciso copiar nenhuma linha nem criar arquivo: abra o programa, escolha a voz e ouça.",
     "Áudios que demoram mais de 30 segundos para ficar prontos agora chegam até o fim.",
-    "O Chrome ganha uma permissão nova, usada só para falar com o VoiceStudio no seu computador."
+    "O Chrome ganha uma permissão nova, usada só para falar com o VoiceStudio no seu computador.",
+    "Dica: crie a voz com 10 a 15 segundos de gravação e escreva o que falou. O áudio passa a sair em segundos."
    ]
   },
   {
