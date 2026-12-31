@@ -2,6 +2,19 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.51",
+   "version": "0.30.0.51",
+   "date": "2026-12-31",
+   "kind": "new",
+   "title": "Um código secreto na tela inicial",
+   "lines": [
+    "Na tela inicial, digite cima, cima, baixo, baixo, esquerda, direita, esquerda, direita, B, A. Repita para desligar.",
+    "Corrigido: o aviso do Modo Deus ficava por cima dos ícones do topo.",
+    "Corrigido: textos cortados nos botões dos cartões de Encomendas.",
+    "Corrigido: a aba escolhida nas variáveis de mensagem parecia apagada."
+   ]
+  },
+  {
    "id": "0.30.0.50",
    "version": "0.30.0.50",
    "date": "2026-12-31",
