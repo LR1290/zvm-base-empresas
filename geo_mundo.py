@@ -34,6 +34,22 @@ paises = sorted(seen.values(), key=lambda p: p[0]); print('países', len(paises)
 por = {}
 for f in get('ne_10m_admin_1_states_provinces.geojson'):
     if len(cc(f)) == 2: por.setdefault(cc(f), []).append(f)
+USUAL = {'Moscovo':'Moscou', 'Nova Iorque':'Nova York', 'Nova Jérsia':'Nova Jersey', 'Nova Jérsei':'Nova Jersey', 'Teerão':'Teerã', 'Amesterdão':'Amsterdã', 'Bagdade':'Bagdá', 'District of Columbia':'Washington, D.C.'}
+def distinct(rows, fs, shapes):
+    '''Duas regiões do país nunca ficam com o mesmo nome: vale o nome próprio de cada uma; se ainda repetir, a menor é a cidade.'''
+    for col, city in ((1, 'cidade'), (2, 'city')):
+        for turn in (0, 1, 2):
+            same = {}
+            for n, x in enumerate(rows): same.setdefault(x[col], []).append(n)
+            for name, at in same.items():
+                if len(at) < 2: continue
+                at.sort(key=lambda n: -shapes[n].area)
+                for k, n in enumerate(at):
+                    if turn == 0: rows[n][col] = prop(fs[n], 'name', 'name_en') or name
+                    elif k and turn == 1: rows[n][col] = f'{name} ({city})' if k == len(at) - 1 else f'{name} {k + 1}'
+                    elif k: rows[n][col] = f'{name} {k + 1}'
+    for x in rows:
+        for a, b in USUAL.items(): x[1] = x[1].replace(a, b)
 total = 0; big = []
 for k, fs in sorted(por.items()):
     fs.sort(key=lambda f: f['properties']['adm1_code']); raw = [shapely.make_valid(shape(f['geometry'])) for f in fs]
@@ -43,6 +59,7 @@ for k, fs in sorted(por.items()):
     other = ('name', 'name_local', 'gn_name', 'woe_name', 'name_alt', 'adm1_code'); clean = lambda s: re.sub(r'^(da|do|das|dos) ', '', s)
     group = lambda f: {'England':'Inglaterra', 'Scotland':'Escócia', 'Wales':'País de Gales', 'Northern Ireland':'Irlanda do Norte'}.get(prop(f, 'geonunit'), '') if k == 'GB' else prop(f, 'region')
     r = [[i, clean(prop(f, 'name_pt', *other)), prop(f, 'name_en', *other), group(f), rings(g, 3 if tol < .02 else 2, tol * 5)] for i, (f, g) in enumerate(zip(fs, simple))]
+    distinct(r, fs, raw)
     n = dump(f'{k}.json', r); total += n; big.append((n, k, len(fs), sum(1 for x in r if not x[4]), len({x[3] for x in r})))
     with open(f'{OUT}/{k}.wkb', 'wb') as h: h.write(shapely.to_wkb(shapely.GeometryCollection(raw)))
 print('regiões: total', total, ' '.join(f'{k}:{n//1000}k/{r}/{s}/{z}' for n, k, r, s, z in sorted(big, reverse=True)[:40]))
