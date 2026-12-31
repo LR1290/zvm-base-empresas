@@ -13,6 +13,11 @@ Linha: nome, cidade, telefone 1, telefone 2, e-mail, site, endereço, código po
 Telefone: dígitos com o código do país; 'm' na frente = celular, 'u' = o país não distingue celular de fixo."""
 import argparse, collections, duckdb, gzip, hashlib, json, multiprocessing as mp, numpy as np, os, re, shapely, struct, time, urllib.request
 MAGIC, BLOCK, CELL = b'ZVMMUN1\n', 4000, .005
+# A mesma cidade em inglês e na língua do país (sem acento, minúsculas): fica uma só.
+SAME = {'PT':'lisbon=lisboa oporto=porto', 'NL':"the_hague=den_haag 's-gravenhage=den_haag s-gravenhage=den_haag", 'ES':'seville=sevilla saragossa=zaragoza', 'IT':'rome=roma milan=milano naples=napoli turin=torino florence=firenze venice=venezia genoa=genova padua=padova',
+  'DE':'munich=munchen muenchen=munchen cologne=koln koeln=koln nuremberg=nurnberg nuernberg=nurnberg hanover=hannover', 'AT':'vienna=wien', 'CH':'geneva=geneve lucerne=luzern', 'BE':'brussels=bruxelles brussel=bruxelles antwerp=antwerpen ghent=gent bruges=brugge',
+  'CZ':'prague=praha pilsen=plzen', 'PL':'warsaw=warszawa cracow=krakow', 'DK':'copenhagen=københavn', 'SE':'gothenburg=goteborg', 'RU':'moscow=москва moskva=москва saint_petersburg=санкт-петербург st_petersburg=санкт-петербург st._petersburg=санкт-петербург',
+  'UA':'kyiv=київ kiev=київ', 'GR':'athens=αθηνα thessaloniki=θεσσαλονικη', 'RO':'bucharest=bucuresti', 'RS':'belgrade=beograd', 'MX':'mexico_city=ciudad_de_mexico', 'BG':'sofia=софия', 'FI':'helsingfors=helsinki', 'CO':'bogota,_d.c.=bogota', 'MA':'marrakesh=marrakech'}
 def last_release():
     r = urllib.request.urlopen('https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/', timeout=60).read().decode()
     return sorted(re.findall(r'<Prefix>release/([0-9.-]+)/</Prefix>', r))[-1]
@@ -62,7 +67,8 @@ def country(a):
     rt = {'cx':cells[:, 0], 'cy':cells[:, 1], 'r':reg}; d.register('rv', __import__('pandas').DataFrame(rt)); q('create table rg as from rv')
     # Cidade: o nome mais comum entre as grafias iguais sem acento; com menos de 3 empresas vai para "outras" (número 0) e o nome fica no endereço.
     q("""create table b as select a.* exclude (cx, cy), r, case when regexp_matches(loc, '\\p{L}') then lower(strip_accents(loc)) else '' end lk from a join rg using (cx, cy)""")
-    q("""create table c as select r, lk, row_number() over (partition by r order by lk) i, mode(loc) nm, round(median(y),3) la, round(median(x),3) lo, count(*) n from b where lk <> '' group by r, lk having count(*) >= 3""")
+    for pair in SAME.get(cc, '').split(): old, new = (v.replace('_', ' ') for v in pair.split('=')); d.execute('update b set lk = ? where lk = ?', [new, old])
+    q("""create table c as select r, lk, row_number() over (partition by r order by lk) i, coalesce(mode(loc) filter (where loc <> upper(loc) and loc <> lower(loc) and lower(strip_accents(loc)) = lk), mode(loc) filter (where loc <> upper(loc)), mode(loc)) nm, round(median(y),3) la, round(median(x),3) lo, count(*) n from b where lk <> '' group by r, lk having count(*) >= 3""")
     q("create table pk as select distinct left(t1, len(t1)-4) p, len(t1) n from b where t1 is not null"); pk = phone_kinds(q('from pk').fetchall())
     if pk: d.register('pv', __import__('pandas').DataFrame(pk, columns=['p', 'n', 'm']))
     q('create table ph as ' + ('from pv' if pk else "select '' p, 0 n, '' m")); q('create table sh as select t1, count(*) k from b where t1 is not null group by t1 having count(*) >= 3')
@@ -83,7 +89,7 @@ def country(a):
                 buf.append((ck, line))
         flush(); regs = [0] * many; js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).encode()
         towns = collections.defaultdict(list)
-        for r, i, nm, la, lo, k in q('select r, i, nm, la, lo, n from c order by r, n desc').fetchall(): towns[r].append([i, nm, la, lo, k])
+        for r, i, nm, la, lo, k in q('select r, i, nm, la, lo, n from c order by r, n desc').fetchall(): towns[r].append([i, nm.title() if nm.isupper() and len(nm) > 3 else nm, la, lo, k])
         for r, k, w, s, e, nn in q('select r, count(*), quantile_cont(x,.02), quantile_cont(y,.02), quantile_cont(x,.98), quantile_cont(y,.98) from z group by r').fetchall(): regs[r] = [k, *(round(v, 2) for v in (w, s, e, nn)), put(js(towns[r]))]
         # Código postal: o prefixo mais longo que ainda dá até 45 mil grupos (no Reino Unido, a primeira metade do código).
         cut = 0; ok = "regexp_matches(pn, '[0-9]') and len(pn) between 3 and 9"; group = 'left(pn, greatest(2, len(pn)-3))' if cc == 'GB' else ''
