@@ -29,4 +29,4 @@ Para conferir ou rodar na hora: aba *Actions* › *Atualizar base de empresas* �
 - Dados de lugares: © Overture Maps Foundation e quem contribui com ela. Meta, Microsoft, BrightQuery, Uberall, PinMeTo, Krick, DAC, Birdeye, RenderSEO e OpenTravel sob [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/); Foursquare sob [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) (Copyright 2024 Foursquare Labs, Inc.); AllThePlaces sob [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Detalhes em [docs.overturemaps.org/attribution](https://docs.overturemaps.org/attribution/).
 - Divisas de países e regiões: [Natural Earth](https://www.naturalearthdata.com), domínio público.
 
-Para conferir ou rodar na hora: aba *Actions* › *Atualizar base mundial* › *Run workflow*.
+Para conferir ou rodar na hora: aba *Actions* › *Base mundial de empresas* › *Run workflow*.
