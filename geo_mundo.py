@@ -1,6 +1,7 @@
 """Mapa das regiões de cada país (Natural Earth 1:10m e 1:50m, domínio público). Uso: python geo_mundo.py <saida>
-<saida>/paises.json: [[sigla, nome pt, nome en, contornos simples], …]; <saida>/<PAÍS>.json: {v, r:[[nome, grupo, contornos], …]}, na ordem que a base usa como número da região."""
-import json, os, sys, urllib.request, shapely, numpy as np
+<saida>/paises.json: [[sigla, continente, contornos simples], …]; <saida>/<PAÍS>.json: [[número, nome pt, nome en, grupo, contornos], …], na ordem que a base usa como número da
+região; <saida>/<PAÍS>.wkb: os contornos exatos, para descobrir a região de cada endereço."""
+import json, os, re, sys, urllib.request, shapely, numpy as np
 from shapely.geometry import shape
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/'
 get = lambda n: json.load(urllib.request.urlopen(NE + n, timeout=180))['features']
@@ -24,10 +25,10 @@ paises = []
 for f in get('ne_50m_admin_0_countries.geojson'):
     k = cc(f)
     if len(k) != 2 or k == 'AQ': continue
-    g = shape(f['geometry']); paises.append([k, prop(f, 'NAME_PT', 'NAME'), prop(f, 'NAME_EN', 'NAME'), rings(g.simplify(.04), 2, .4)])
+    g = shape(f['geometry']); paises.append([k, prop(f, 'CONTINENT'), rings(g.simplify(.05), 2, .4)])
 seen = {}
 for p in paises:
-    if p[0] in seen: seen[p[0]][3] += p[3]
+    if p[0] in seen: seen[p[0]][2] += p[2]
     else: seen[p[0]] = p
 paises = sorted(seen.values(), key=lambda p: p[0]); print('países', len(paises), dump('paises.json', paises), flush=True)
 por = {}
@@ -36,11 +37,12 @@ for f in get('ne_10m_admin_1_states_provinces.geojson'):
 total = 0; big = []
 for k, fs in sorted(por.items()):
     fs.sort(key=lambda f: f['properties']['adm1_code']); raw = [shapely.make_valid(shape(f['geometry'])) for f in fs]
-    size = np.median([max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) for g in raw]); tol = float(np.clip(size / 220, .002, .035))
+    size = np.median([max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) for g in raw]); tol = float(np.clip(size / 170, .003, .04))
     try: simple = shapely.coverage_simplify(raw, tol)
     except Exception as e: print(k, 'simplificação comum:', e); simple = [g.simplify(tol) for g in raw]
-    r = [[prop(f, 'name_pt', 'name', 'name_en'), prop(f, 'name_en', 'name'), prop(f, 'region'), rings(g, 3, tol * 4)] for f, g in zip(fs, simple)]
-    n = dump(f'{k}.json', {'v':1, 'r':r}); total += n; big.append((n, k, len(fs), sum(1 for x in r if not x[3]), sum(1 for x in r if not x[0])))
+    other = ('name', 'name_local', 'gn_name', 'woe_name', 'name_alt', 'adm1_code'); clean = lambda s: re.sub(r'^(da|do|das|dos) ', '', s)
+    group = lambda f: {'England':'Inglaterra', 'Scotland':'Escócia', 'Wales':'País de Gales', 'Northern Ireland':'Irlanda do Norte'}.get(prop(f, 'geonunit'), '') if k == 'GB' else prop(f, 'region')
+    r = [[i, clean(prop(f, 'name_pt', *other)), prop(f, 'name_en', *other), group(f), rings(g, 3 if tol < .02 else 2, tol * 5)] for i, (f, g) in enumerate(zip(fs, simple))]
+    n = dump(f'{k}.json', r); total += n; big.append((n, k, len(fs), sum(1 for x in r if not x[4]), len({x[3] for x in r})))
     with open(f'{OUT}/{k}.wkb', 'wb') as h: h.write(shapely.to_wkb(shapely.GeometryCollection(raw)))
-print('total', total); print('sigla tamanho regiões sem-contorno sem-nome'); print(' '.join(f'{k}:{n//1000}k/{r}/{s}/{z}' for n, k, r, s, z in sorted(big, reverse=True)))
-for k in ('US', 'PT', 'GB', 'ZA', 'NL', 'ES', 'FR', 'RU', 'JP', 'AO'): print(k, [(x[0], x[2]) for x in json.load(open(f'{OUT}/{k}.json'))['r']][:14])
+print('regiões: total', total, ' '.join(f'{k}:{n//1000}k/{r}/{s}/{z}' for n, k, r, s, z in sorted(big, reverse=True)[:40]))
