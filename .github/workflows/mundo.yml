@@ -8,6 +8,10 @@ on:
       paises:
         description: 'Só testar estes países, sem publicar (ex.: PT,NL)'
         default: ''
+      refazer:
+        description: 'Preparar e publicar de novo o mês que já está no ar'
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: read
@@ -20,6 +24,7 @@ jobs:
     timeout-minutes: 330
     env:
       GH_TOKEN: ${{ github.token }}
+      REFAZER: ${{ inputs.refazer || false }}
     steps:
       - uses: actions/checkout@v4
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/mundo.yml/enable"
