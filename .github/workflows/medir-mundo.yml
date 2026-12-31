@@ -1,0 +1,12 @@
+name: Medir base mundial
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install duckdb && python3 -u medir_mundo.py
