@@ -34,7 +34,7 @@ paises = sorted(seen.values(), key=lambda p: p[0]); print('países', len(paises)
 por = {}
 for f in get('ne_10m_admin_1_states_provinces.geojson'):
     if len(cc(f)) == 2: por.setdefault(cc(f), []).append(f)
-USUAL = {'Moscovo':'Moscou', 'Nova Iorque':'Nova York', 'Nova Jérsia':'Nova Jersey', 'Nova Jérsei':'Nova Jersey', 'Teerão':'Teerã', 'Amesterdão':'Amsterdã', 'Bagdade':'Bagdá', 'District of Columbia':'Washington, D.C.'}
+USUAL = {'Moscovo':'Moscou', 'Nova Iorque':'Nova York', 'Nova Jérsia':'Nova Jersey', 'Nova Jérsei':'Nova Jersey', 'Teerão':'Teerã', 'Amesterdão':'Amsterdã', 'Bagdade':'Bagdá', 'District of Columbia':'Washington, D.C.', 'Moskovskaya':'Região de Moscou', 'Moskva':'Moscou', 'Gorno-Altay':'República de Altai'}
 def distinct(rows, fs, shapes):
     '''Duas regiões do país nunca ficam com o mesmo nome: vale o nome próprio de cada uma; se ainda repetir, a menor é a cidade.'''
     for col, city in ((1, 'cidade'), (2, 'city')):
