@@ -1,0 +1,41 @@
+name: Base mundial de empresas
+# Todo mês a Overture publica uma versão nova. Sem versão nova, termina em segundos.
+on:
+  schedule:
+    - cron: '41 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      paises:
+        description: 'Só testar estes países, sem publicar (ex.: PT,NL)'
+        default: ''
+permissions:
+  contents: write
+  issues: read
+  actions: write
+concurrency:
+  group: mundo
+jobs:
+  mundo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/mundo.yml/enable"
+      - run: pip install -q duckdb "shapely>=2.1" numpy pandas phonenumbers && df -h . | tail -1
+      - run: python3 -u atualizar_mundo.py "${{ inputs.paises }}"
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('saida/mapa/countries.json') != ''
+        with:
+          name: mapa
+          path: |
+            saida/mapa
+            saida/mundo.json
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: inputs.paises != ''
+        with:
+          name: teste
+          path: saida/*.zemp
+          retention-days: 3
