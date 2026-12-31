@@ -23,7 +23,8 @@ def main():
         if e.code != 404: raise
         old = None
     print('Overture:', rel, '| publicado aqui:', old and old['month'], flush=True)
-    if not ONLY and old and month <= old['month']: return print('Nada a fazer.')
+    again = os.environ.get('REFAZER') == 'true'   # mesma versão, preparada de novo
+    if not ONLY and old and month <= old['month'] and not again: return print('Nada a fazer.')
     drop = set()
     for x in json.loads(gh('issue', 'list', '-R', REPO, '--state', 'all', '--limit', '1000', '--json', 'title,body')):
         text = f"{x['title']}\n{x['body']}"; drop |= {re.sub(r'\D', '', v) for v in re.findall(r'\+\d[\d ().-]{7,20}\d', text)[:50]} | {v.lower() for v in re.findall(r'[^\s<>()@,;:"]+@[^\s<>()@,;:"]+\.[A-Za-z]{2,}', text)[:50]}
@@ -40,7 +41,7 @@ def main():
     if bad: sys.exit('NÃO publicado, a base parece incompleta: ' + '; '.join(bad))
     tag = f'mundo-{month}'; tags = [r['tagName'] for r in json.loads(gh('release', 'list', '-R', REPO, '--limit', '100', '--json', 'tagName'))]
     open(f'{OUT}/LICENCAS.txt', 'w', encoding='utf-8').write(LICENSES.format(rel=rel)); files = [f'{OUT}/{n}' for n in sorted(os.listdir(OUT)) if n.endswith('.zemp')] + [f'{OUT}/LICENCAS.txt']
-    if tag in tags: gh('release', 'delete', tag, '-R', REPO, '--yes')   # sobra de um envio interrompido: o mês publicado nunca chega aqui
+    if tag in tags: gh('release', 'delete', tag, '-R', REPO, '--yes')   # sobra de um envio interrompido, ou o mesmo mês preparado de novo a pedido
     gh('release', 'create', tag, '-R', REPO, '--draft', '--latest=false', '--title', f'Mundo {month}', '--notes', f'{total} empresas em {len(new["countries"])} países. Overture Maps {rel}. Licenças em LICENCAS.txt.')
     for i in range(0, len(files), 25): gh('release', 'upload', tag, *files[i:i + 25], '-R', REPO, '--clobber')
     gh('release', 'edit', tag, '-R', REPO, '--draft=false', '--latest=false')
