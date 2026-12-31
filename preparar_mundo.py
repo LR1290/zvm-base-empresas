@@ -66,7 +66,7 @@ def country(a):
     q("create table pk as select distinct left(t1, len(t1)-4) p, len(t1) n from b where t1 is not null"); pk = phone_kinds(q('from pk').fetchall())
     if pk: d.register('pv', __import__('pandas').DataFrame(pk, columns=['p', 'n', 'm']))
     q('create table ph as ' + ('from pv' if pk else "select '' p, 0 n, '' m")); q('create table sh as select t1, count(*) k from b where t1 is not null group by t1 having count(*) >= 3')
-    q("""create table z as select kind, printf('%03d:%05d', r, coalesce(c.i, 0)) ck, r, b.nm, x, y, pn, conf, concat_ws(chr(9), b.nm, printf('%03d:%05d', r, coalesce(c.i, 0)), coalesce(ph.m, '') || coalesce(b.t1, ''), coalesce(t2, ''),
+    q("""create table z as select kind, printf('%03d:%05d', b.r, coalesce(c.i, 0)) ck, b.r, b.nm, x, y, pn, conf, concat_ws(chr(9), b.nm, printf('%03d:%05d', b.r, coalesce(c.i, 0)), coalesce(ph.m, '') || coalesce(b.t1, ''), coalesce(t2, ''),
         coalesce(mail, ''), web, case when c.i is null and loc <> '' and not contains(addr, loc) then trim(addr || ', ' || loc, ', ') else addr end, pc, case when conf < .6 then '1' else '' end, coalesce(cast(sh.k as varchar), '')) line
       from b left join c on c.r = b.r and c.lk = b.lk left join ph on ph.p = left(b.t1, len(b.t1)-4) and ph.n = len(b.t1) left join sh on sh.t1 = b.t1
       qualify row_number() over (partition by lower(b.nm), coalesce(b.t1, mail), b.r, coalesce(c.i, 0) order by conf desc) = 1""")
