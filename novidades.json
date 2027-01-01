@@ -2,6 +2,23 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.56",
+   "version": "0.30.0.56",
+   "date": "2027-01-01",
+   "kind": "new",
+   "title": "Meu dia, Ferramentas e uma IA que aprende",
+   "lines": [
+    "Meu dia: quem chamar primeiro, a mensagem pronta, a meta do mês, quem está na hora de comprar de novo e os aniversários.",
+    "Ferramentas: foto com preço, tirar o fundo, figurinha, PDF, orçamento, recibo, gravar a tela e diminuir vídeo. Tudo no seu computador.",
+    "O que a IA não soube responder fica anotado. Escreva a resposta uma vez e ela aprende.",
+    "Assistentes IA tem o botão \"Testar se está funcionando\", que diz o que falta em uma frase.",
+    "Menu Simples ou Completo, no pé do menu.",
+    "Buscar empresas guarda as suas buscas e marca quem já é cliente ou já recebeu mensagem.",
+    "A conversa pode se borrar sozinha quando você sai do computador. Fica em Privacidade, na Barra.",
+    "Conta mostra o que a ZVM acessa, e deixa você retirar cada site."
+   ]
+  },
+  {
    "id": "0.30.0.55",
    "version": "0.30.0.55",
    "date": "2027-01-01",
