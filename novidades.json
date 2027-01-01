@@ -2,6 +2,19 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.53",
+   "version": "0.30.0.53",
+   "date": "2026-12-31",
+   "kind": "new",
+   "title": "A ZVM se monta sozinha",
+   "lines": [
+    "Solte os arquivos da empresa em Assistentes IA, aba Conhecimento. A ZVM cadastra produtos, mensagens, fotos e clientes, e cria Funis, Fluxo e quadro.",
+    "O Conhecimento aceita PDF, Word, Excel, PowerPoint, páginas, fotos, áudios e vídeos.",
+    "Assistente novo: peça em português e ele faz na ferramenta.",
+    "O Atendente IA vende: anota o pedido, manda o Pix, agenda a cobrança e guarda comprovantes na Biblioteca."
+   ]
+  },
+  {
    "id": "0.30.0.51",
    "version": "0.30.0.51",
    "date": "2026-12-31",
