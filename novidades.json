@@ -2,6 +2,22 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.59",
+   "version": "0.30.0.59",
+   "date": "2027-01-01",
+   "kind": "new",
+   "title": "ZVM no Instagram e uma IA que entende vídeo",
+   "lines": [
+    "A ZVM abre também no Instagram: respostas prontas, clientes e sugestão da IA. Você lê e envia, nada sai sozinho.",
+    "O Atendente IA entende o vídeo do cliente: vê as imagens e ouve a fala.",
+    "O Atendente IA lembra do que já respondeu em áudio.",
+    "A Barra mostra onde você está: azul no WhatsApp Web, roxa no Instagram.",
+    "Valores como 1.234,56 são lidos do mesmo jeito em todas as telas.",
+    "Datas corrigidas no fim do dia, em Hoje e na Agenda.",
+    "Telas inteiras também em janela estreita, sem corte à direita."
+   ]
+  },
+  {
    "id": "0.30.0.58",
    "version": "0.30.0.58",
    "date": "2027-01-01",
