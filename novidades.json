@@ -2,6 +2,23 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.57",
+   "version": "0.30.0.57",
+   "date": "2027-01-01",
+   "kind": "new",
+   "title": "Quem espera resposta, loja, enquete e mapa",
+   "lines": [
+    "Meu dia mostra quem escreveu no WhatsApp e ainda não teve resposta. Responder abre a conversa.",
+    "Biblioteca com enquete e localização, enviadas como enquete e mapa do próprio WhatsApp.",
+    "Preço de venda: veja por quanto vender sem perder dinheiro nas taxas.",
+    "Catálogo dos produtos em PDF, com preço e foto.",
+    "Etiqueta de envio para colar no pacote, com os dados da encomenda.",
+    "Sorteio entre clientes, com a arte do resultado.",
+    "Cartão fidelidade que conta as compras sozinho, e lembrete para pedir a opinião de quem recebeu.",
+    "Salvar conversa em PDF ou texto, na Sidebar do WhatsApp."
+   ]
+  },
+  {
    "id": "0.30.0.56",
    "version": "0.30.0.56",
    "date": "2027-01-01",
