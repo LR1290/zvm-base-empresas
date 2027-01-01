@@ -2,6 +2,22 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.55",
+   "version": "0.30.0.55",
+   "date": "2027-01-01",
+   "kind": "new",
+   "title": "Guias em vídeo, atalho /1 e a sua voz",
+   "lines": [
+    "Ver Guia agora abre um vídeo curto com narração e os passos escritos, em todas as áreas.",
+    "Na conversa do WhatsApp, digite / e o atalho, como /1. A ZVM mostra a resposta rápida e envia texto, foto e vídeo depois que você confirma.",
+    "Buscar empresas: pesquise o estado inteiro ou uma cidade só.",
+    "Assistentes IA explica quanto a IA custa, o que é grátis e o que fazer quando falta crédito.",
+    "Crie a sua voz na ElevenLabs, no Fish Audio ou no VoiceStudio, e responda em outros idiomas.",
+    "A IA também pode rodar no seu computador, com o Ollama. Depende da força da máquina.",
+    "Formatar a extensão agora apaga também as chaves de IA."
+   ]
+  },
+  {
    "id": "0.30.0.54",
    "version": "0.30.0.54",
    "date": "2026-12-31",
