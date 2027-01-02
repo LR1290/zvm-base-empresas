@@ -2,6 +2,21 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.60",
+   "version": "0.30.0.60",
+   "date": "2027-01-01",
+   "kind": "new",
+   "title": "Pix conferido sozinho e arquivo liberado na hora",
+   "lines": [
+    "Conecte o Mercado Pago ou o Asaas em Meu negócio › Cobrança Pix: a ZVM vê quando o dinheiro cai.",
+    "O Atendente IA responde que verificou o pagamento, com o valor, e envia o arquivo comprado.",
+    "Foto de comprovante sem dinheiro na conta não libera nada.",
+    "Em cada item do Catálogo, escolha o que enviar depois do pagamento.",
+    "A sua chave fica só no seu computador e não vai para o backup.",
+    "Cobrança Pix inteira também em janela estreita."
+   ]
+  },
+  {
    "id": "0.30.0.59",
    "version": "0.30.0.59",
    "date": "2027-01-01",
