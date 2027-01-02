@@ -2,6 +2,21 @@
  "v": 1,
  "items": [
   {
+   "id": "0.30.0.61",
+   "version": "0.30.0.61",
+   "date": "2027-01-01",
+   "kind": "new",
+   "title": "Venda com jeito de gente, fiado e lembrete do Pix",
+   "lines": [
+    "O Atendente IA confirma o pagamento como uma pessoa faria, sem ficar repetindo o valor.",
+    "Quem pediu o Pix e não pagou recebe um lembrete gentil, uma vez só, no horário certo.",
+    "Nova aba Fiado em Meu negócio: quem levou, quanto deve e a cobrança pronta para enviar.",
+    "Placar de vendas pagas em Meu dia, com som e aviso na tela quando o dinheiro cai.",
+    "Itens que combinam: o Atendente IA oferece o segundo quando o cliente leva o primeiro.",
+    "Respostas em áudio mais naturais no VoiceStudio."
+   ]
+  },
+  {
    "id": "0.30.0.60",
    "version": "0.30.0.60",
    "date": "2027-01-01",
